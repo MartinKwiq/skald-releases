@@ -11,7 +11,8 @@ if (!res.ok) throw new Error(`GitHub API ${res.status}`)
 const releases = (await res.json()).filter((r) => !r.draft && !r.prerelease)
 
 const PLATFORMS = [
-  { key: 'pc', icon: '🪟', name: 'Windows (PC)', match: (n) => n.endsWith('.exe'), how: 'Abrí el instalador y seguí los pasos. Después se actualiza sola.' },
+  { key: 'pc', icon: '🪟', name: 'Windows (instalador)', match: (n) => /^Skald-Setup-.*\.exe$/i.test(n), how: 'Abrí el instalador y seguí los pasos. Después se actualiza sola.' },
+  { key: 'portable', icon: '🪟', name: 'Windows (portable)', match: (n) => /^Skald-Portable-.*\.exe$/i.test(n), how: 'Ejecutá el archivo sin instalar nada. Para actualizar, descargá el nuevo ejecutable.' },
   { key: 'android', icon: '🤖', name: 'Android (celular y TV)', match: (n) => n.endsWith('.apk'), how: 'Abrilo desde el celular y permití instalar apps de esta fuente. Después te avisa cuando hay versión nueva.' },
   { key: 'mac', icon: '🍎', name: 'Mac (Intel)', match: (n) => n.endsWith('.dmg'), how: 'Arrastrá Skald a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir de todos modos.' },
   { key: 'ios', icon: '📱', name: 'iPhone (con SideStore)', match: (n) => n.endsWith('.ipa'), how: 'Instalalo con SideStore (ver la guía). Hace falta iOS 15 o más nuevo.' }
@@ -23,7 +24,7 @@ const day = (iso) => new Date(iso).toLocaleDateString('es-AR', { day: 'numeric',
 const latestRelease = releases[0]
 const lines = []
 lines.push('# Skald — descargas', '')
-lines.push('Reproductor de música personal: tus playlists de Spotify y YouTube, sin publicidad, con IA, letras, radios y sincronización entre dispositivos.', '')
+lines.push('Reproductor de música personal: tus playlists de Spotify y YouTube, con IA, letras, radios y sincronización entre dispositivos. El reproductor oficial de YouTube puede mostrar anuncios.', '')
 if (latestRelease) lines.push(`**Última versión: ${latestRelease.tag_name.replace(/^v/, '')}** — ${day(latestRelease.published_at)} · [ver novedades](${latestRelease.html_url})`, '')
 
 lines.push('## ⬇️ Descargar la última versión', '')
